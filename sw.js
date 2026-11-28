@@ -1,5 +1,5 @@
 // Service worker: offline app shell, fresh data when online, Web Push notifications.
-const CACHE = 'ifb-v1';
+const CACHE = 'ifb-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './icons/apple-touch-icon.png', './icons/favicon-64.png'];
 const DATA = /\/(feed|digests)\.json$/;

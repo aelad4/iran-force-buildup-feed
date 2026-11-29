@@ -58,7 +58,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | tankertrackers | TankerTrackers (Iranian shipping) | active but last post 2026-11-19, added 2026-11-28 |
 
 ## Telegram: no public preview or dead (do not retry every run)
-Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru (no messages); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel (stale); almayadeen and DDGeopolitics (preview works but no Iran-military value).
+Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru (no messages); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel (stale); almayadeen and DDGeopolitics (preview works but no Iran-military value); AkhbarTelFori (stale, last post 2026-06, checked 2026-11-29); Tacticalca (generic weapons encyclopedia, no Iran-military reporting, checked 2026-11-29).
 
 ## Websites reachable from this environment
 | Host | What it is |

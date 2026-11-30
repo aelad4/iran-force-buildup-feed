@@ -15,7 +15,7 @@ SOURCE_TYPES = {"state_media", "irgc_media", "telegram", "independent_analyst", 
 VERIFICATION = {"unverified_state_claim", "single_source", "corroborated", "imagery_supported"}
 CATEGORIES = {"missiles", "drones", "air_defense", "naval", "air_force", "space", "c4isr_ew", "transfer_to_iran", "transfer_from_iran",
               "production_capacity", "budget", "exercises", "sanctions_networks", "other"}
-DOMAINS = {"personnel", "training", "weapons", "infrastructure", "organization", "statements"}
+DOMAINS = {"personnel", "training", "weapons", "operations", "infrastructure", "organization", "statements"}
 BRANCHES = {"artesh", "irgc_ground", "irgc_aerospace", "irgc_navy", "mod_industries", "unspecified"}
 REQUIRED = ("title", "url", "source_name", "source_type", "summary", "why_it_matters", "domains", "categories", "branches",
             "significance", "verification")

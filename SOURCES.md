@@ -14,6 +14,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | Iranian_Militarism | Iranian military-enthusiast channel (mostly foreign militaries; Iran items useful) | active |
 | jangaavaran1390 | Iranian military-enthusiast channel (mostly foreign militaries) | active |
 | BisimchiMedia | Pro-regime military/IRGC-aligned channel | active |
+| aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | active, added 2026-11-30 |
 
 ## Telegram: Iranian state and semi-official media (keyword filter; Persian)
 | Handle | What it is | Status |
@@ -58,7 +59,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | tankertrackers | TankerTrackers (Iranian shipping) | active but last post 2026-11-19, added 2026-11-28 |
 
 ## Telegram: no public preview or dead (do not retry every run)
-Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru (no messages); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel (stale); almayadeen and DDGeopolitics (preview works but no Iran-military value).
+Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru (no messages); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel, iranintl_en (stale; iranintl_en last post 2023, checked 2026-11-30); AkhbarTelFori (only an invite link, checked 2026-11-30); almayadeen and DDGeopolitics (preview works but no Iran-military value).
 
 ## Websites reachable from this environment
 | Host | What it is |

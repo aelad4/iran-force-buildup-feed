@@ -15,6 +15,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | jangaavaran1390 | Iranian military-enthusiast channel (mostly foreign militaries) | active |
 | BisimchiMedia | Pro-regime military/IRGC-aligned channel | active |
 | aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | active, added 2026-11-30 |
+| IRAN_DIDEHBAN | Iranian military-enthusiast channel (forwarded by Iranian_Militarism); fast local reports, unverified claims | active, added 2026-12-01 |
 
 ## Telegram: Iranian state and semi-official media (keyword filter; Persian)
 | Handle | What it is | Status |
@@ -26,6 +27,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | irna_1313 | IRNA official agency | active, added 2026-11-28 |
 | Nournews_ir | Nour News (close to the Supreme National Security Council) | active, added 2026-11-28 |
 | Kayhan_online | Kayhan daily | active, added 2026-11-28 |
+| Farspolitics | Fars politics desk (official statements on the blockade, parliament, security) | active, added 2026-12-01 |
 | PressTV | Press TV (English) | active, added 2026-11-28 |
 | JahanTasnim | Tasnim world desk (main `Tasnimnews` has no public preview) | active |
 | Tasnimnews_hebrew | Tasnim in Hebrew | active |
@@ -39,6 +41,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | radiofarda | Radio Farda (RFE/RL) | active, added 2026-11-28 |
 | VahidOnline | Persian news aggregator | active |
 | hadshotiran | Hebrew-language Iran news | active |
+| haalvsh | Haalvsh, Baloch rights outlet: security incidents, IEDs and IRGC activity in Sistan-Baluchestan | active, added 2026-12-01 |
 
 ## Telegram: OSINT and international (keyword filter; transfers to/from Iran, imagery, launches)
 | Handle | What it is | Status |

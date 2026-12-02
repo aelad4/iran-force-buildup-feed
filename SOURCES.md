@@ -15,6 +15,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | jangaavaran1390 | Iranian military-enthusiast channel (mostly foreign militaries) | active |
 | BisimchiMedia | Pro-regime military/IRGC-aligned channel | active |
 | aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | active, added 2026-11-30 |
+| IRANDEZH_ONLINE | Iranian defence-analysis channel (daily explainers on IRGC missiles, cruise missiles, exports, Mi-28 munitions); cited by jangaavaran1390 | active, added 2026-12-02 |
 
 ## Telegram: Iranian state and semi-official media (keyword filter; Persian)
 | Handle | What it is | Status |
@@ -38,6 +39,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | bbcpersian | BBC Persian | active, added 2026-11-28 |
 | radiofarda | Radio Farda (RFE/RL) | active, added 2026-11-28 |
 | VahidOnline | Persian news aggregator | active |
+| VahidOOnLine | Vahid Online main channel (VahidOnline relays it); citizen reports of launches and air-defence activity | active, added 2026-12-02 |
 | hadshotiran | Hebrew-language Iran news | active |
 
 ## Telegram: OSINT and international (keyword filter; transfers to/from Iran, imagery, launches)
@@ -59,7 +61,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | tankertrackers | TankerTrackers (Iranian shipping) | active but last post 2026-11-19, added 2026-11-28 |
 
 ## Telegram: no public preview or dead (do not retry every run)
-Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru (no messages); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel, iranintl_en (stale; iranintl_en last post 2023, checked 2026-11-30); AkhbarTelFori (only an invite link, checked 2026-11-30); almayadeen and DDGeopolitics (preview works but no Iran-military value).
+Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), militarnyi, Abu_Ali_Express, sabereenpaltelegram, kurdistan24, alalam_arabia, Intel_Sky, ShipTracker_ru, BeamTracker (no messages; BeamTracker checked 2026-12-02); manoto_news, mashreghnews, IranObserver0, IranWireFarsi, IranMilitaryNews, AuroraIntel, iranintl_en (stale; iranintl_en last post 2023, checked 2026-11-30); AkhbarTelFori (only an invite link, checked 2026-11-30); almayadeen and DDGeopolitics (preview works but no Iran-military value).
 
 ## Websites reachable from this environment
 | Host | What it is |
@@ -73,5 +75,5 @@ Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), 
 
 ## Websites blocked by this environment's network policy (checked 2026-11-28)
 Proxy answers "CONNECT tunnel failed, response 403". Do not retry or route around; reach their content when an allowed source quotes them.
-hisutton.com, twz.com, reuters.com, apnews.com, defensenews.com, breakingdefense.com, al-monitor.com, amwaj.media, longwarjournal.org, fdd.org, washingtoninstitute.org, timesofisrael.com, jpost.com, ynetnews.com, middleeasteye.net, aljazeera.com, theguardian.com, bbc.com, radiofarda.com, rferl.org, kyivindependent.com, mil.in.ua, militarnyi.com, oryxspioenkop.com, nknews.org, 38north.org, armyrecognition.com, militaryleak.com, janes.com, wsj.com, ft.com, bloomberg.com, economist.com, atlanticcouncil.org, csis.org (main site), globalsecurity.org, defense-update.com, israeldefense.co.il, maariv.co.il, inss.org.il, armscontrolwonk.com, news.google.com. iiss.org and iranwatch.org return 403 from the site itself. understandingwar.org is unreachable (CTP's mirror on criticalthreats.org works).
+hisutton.com, twz.com, reuters.com, apnews.com, defensenews.com, breakingdefense.com, al-monitor.com, amwaj.media, longwarjournal.org, fdd.org, washingtoninstitute.org, timesofisrael.com, jpost.com, ynetnews.com, middleeasteye.net, aljazeera.com, theguardian.com, bbc.com, radiofarda.com, rferl.org, kyivindependent.com, mil.in.ua, militarnyi.com, oryxspioenkop.com, nknews.org, 38north.org, armyrecognition.com, militaryleak.com, janes.com, wsj.com, ft.com, bloomberg.com, economist.com, atlanticcouncil.org, csis.org (main site), globalsecurity.org, defense-update.com, israeldefense.co.il, maariv.co.il, inss.org.il, armscontrolwonk.com, news.google.com, clashreport.com (checked 2026-12-02). iiss.org and iranwatch.org return 403 from the site itself. understandingwar.org is unreachable (CTP's mirror on criticalthreats.org works).
 State-media websites (tasnimnews, farsnews, mehrnews, defapress, kayhan, mashregh) refuse connections: use their Telegram channels.

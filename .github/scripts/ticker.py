@@ -94,8 +94,35 @@ def translate(entries):
     return done
 
 
+def translate_google(entries):
+    """Fallback without an API key: Google Translate's public web endpoint (unofficial, may be rate limited).
+    Adds 'he' and 'he_by'='google' in place; stops at the first sign of blocking."""
+    import urllib.parse, urllib.request
+    done = 0
+    for e in entries:
+        try:
+            body = urllib.parse.urlencode({"q": e["text"]}).encode()
+            req = urllib.request.Request(
+                "https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=iw&dt=t",
+                data=body, headers={"User-Agent": "Mozilla/5.0", "Content-Type": "application/x-www-form-urlencoded;charset=utf-8"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                data = json.loads(r.read().decode("utf-8"))
+            he = "".join(seg[0] for seg in (data[0] or []) if seg and seg[0]).strip()
+            if he:
+                e["he"], e["he_by"] = he, "google"; done += 1
+        except Exception as ex:  # blocked (HTTP 429/captcha) or bad response: try again next run
+            print(f"google translate stopped: {type(ex).__name__}: {ex}"); break
+        time.sleep(0.5)
+    return done
+
+
 pending_tr = sorted((i for i in items.values() if not i.get("he")), key=lambda i: i["date"], reverse=True)
-translated = translate(pending_tr[: cfg.get("translate_max_per_run", 60)])
+batch = pending_tr[: cfg.get("translate_max_per_run", 60)]
+translated = translate(batch)
+for e in batch:
+    if e.get("he") and not e.get("he_by"):
+        e["he_by"] = "claude"
+translated += translate_google([e for e in batch if not e.get("he")])
 
 ordered = sorted(items.values(), key=lambda i: i["date"], reverse=True)[: cfg.get("max_items", 400)]
 pending = prev.get("pending_alerts", 0) + sum(1 for e in new if e["alert"])
@@ -105,10 +132,9 @@ out = {"updated_at": now.isoformat(timespec="seconds"), "items": ordered, "faile
 
 interval = timedelta(minutes=cfg.get("alert_min_interval_minutes", 60))
 if pending and (not last_alert or now - datetime.fromisoformat(last_alert) >= interval):
-    first = next((e for e in new if e["alert"]), None) or next((i for i in ordered if i["alert"]), None)
-    snippet = re.sub(r"\s+", " ", first.get("he") or first["text"]).strip()[:140] if first else ""
-    payload = {"title": f"מבזק: {pending} התאמות חשובות בטלגרם", "body": (f"{first['channel']}: {snippet}" if first else ""),
-               "url": "./#ticker", "tag": "ticker"}
+    # The body never quotes the raw Telegram text: a hostile channel must not be able to write a phone notification.
+    payload = {"title": f"מבזק: {pending} התאמות חשובות בטלגרם",
+               "body": "הודעות גולמיות, לא מאומתות. פתח את לשונית המבזק לקריאה.", "url": "./#ticker", "tag": "ticker"}
     (out_dir / "push_payload.json").write_text(json.dumps(payload, ensure_ascii=False))
     out["last_alert_at"], out["pending_alerts"] = now.isoformat(timespec="seconds"), 0
 

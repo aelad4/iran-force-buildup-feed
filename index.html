@@ -641,7 +641,7 @@ function renderTicker(){
     const t=document.createElement('div'); t.className='txt'; t.dir='auto'; t.onclick=()=>t.classList.toggle('open');
     const note=document.createElement('div'); note.className='muted';
     const paint=()=>{ t.textContent = showOrig ? i.text : i.he; t.lang = showOrig ? '' : 'he';
-      note.textContent = !i.he ? 'טרם תורגם (יתורגם בריצה הבאה)' : showOrig ? 'מקור' : 'תרגום אוטומטי לעברית, לא נבדק'; };
+      note.textContent = !i.he ? 'טרם תורגם (יתורגם בריצה הבאה)' : showOrig ? 'מקור' : (i.he_by==='google' ? 'תרגום אוטומטי (Google), לא נבדק' : 'תרגום אוטומטי לעברית, לא נבדק'); };
     paint();
     const a=document.createElement('div'); a.className='acts';
     const tg=el('a','act'); tg.href=safeUrl(i.permalink); tg.target='_blank'; tg.rel='noopener noreferrer'; tg.append(svgi('send'),'בטלגרם');

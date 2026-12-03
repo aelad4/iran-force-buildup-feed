@@ -14,7 +14,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | Iranian_Militarism | Iranian military-enthusiast channel (mostly foreign militaries; Iran items useful) | active |
 | jangaavaran1390 | Iranian military-enthusiast channel (mostly foreign militaries) | active |
 | BisimchiMedia | Pro-regime military/IRGC-aligned channel | active |
-| aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | active, added 2026-11-30 |
+| aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | stale: last post 2026-11-12 (checked 2026-12-03); keep checking |
 | IRANDEZH_ONLINE | Iranian defence-analysis channel (daily explainers on IRGC missiles, cruise missiles, exports, Mi-28 munitions); cited by jangaavaran1390 | active, added 2026-12-02 |
 
 ## Telegram: Iranian state and semi-official media (keyword filter; Persian)
@@ -41,6 +41,7 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | VahidOnline | Persian news aggregator | active |
 | VahidOOnLine | Vahid Online main channel (VahidOnline relays it); citizen reports of launches and air-defence activity | active, added 2026-12-02 |
 | hadshotiran | Hebrew-language Iran news | active |
+| Indypersian | Independent Persian (VahidOOnLine relays it as "Indypersian"); Persian summaries of NYT/WSJ/Ynet reporting on Iran's military | active, added 2026-12-03 |
 
 ## Telegram: OSINT and international (keyword filter; transfers to/from Iran, imagery, launches)
 | Handle | What it is | Status |
@@ -69,7 +70,7 @@ Tasnimnews, Partizan_ir, isna_news, Javan_online, Defapress (use defapress_ir), 
 | criticalthreats.org | CTP-ISW daily Iran Update (`/analysis/iran-update-<month>-<day>-<year>`) |
 | iranintl.com | Iran International (English `/en/` and Persian article IDs) |
 | navalnews.com | Naval News |
-| news.usni.org | USNI News |
+| news.usni.org | USNI News (homepage 200; `/category/...` pages return 403 from the site, checked 2026-12-03) |
 | cna.org | CNA |
 | missilethreat.csis.org | CSIS Missile Threat |
 

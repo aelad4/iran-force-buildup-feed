@@ -238,11 +238,13 @@ details.filters summary::-webkit-details-marker{display:none}
 
   <!-- All items -->
   <section id="v-all" data-view hidden>
-    <div class="vhead"><div class="grow"><h2>כל הפריטים</h2><p>לפי צירי התעצמות, פעילות והצהרות, חיפוש וסינון</p></div></div>
+    <div class="vhead"><div class="grow"><h2>כל הפריטים</h2><p>לפי צירי התעצמות, פעילות והצהרות, נושאים, חיפוש וסינון</p></div></div>
     <div class="chiphd">צירי התעצמות</div>
     <div class="chips" id="axes" role="group" aria-label="צירי התעצמות"></div>
     <div class="chiphd">פעילות והצהרות</div>
     <div class="chips" id="tracks" role="group" aria-label="פעילות מבצעית והצהרות"></div>
+    <div class="chiphd">נושאים</div>
+    <div class="chips" id="topics" role="group" aria-label="נושאים"></div>
     <div class="search"><svg class="i"><use href="#ic-search"/></svg><input id="q" type="search" placeholder="חיפוש בכותרת, בתקציר, במקור…" aria-label="חיפוש"></div>
     <details class="filters"><summary><svg class="i sm"><use href="#ic-filter"/></svg>סינון מתקדם</summary>
       <div class="fgrid">
@@ -532,6 +534,12 @@ function renderAxes(){
     b.append(label(k), el('b',null,n));
     b.onclick=()=>{$('dom').value=(cur===k?'':k);renderAxes();renderList()};return b});
   $('axes').replaceChildren(...chips(AXES)); $('tracks').replaceChildren(...chips(TRACKS));
+  const curCat=$('cat').value;
+  $('topics').replaceChildren(...CATS.map(k=>{const n=items.filter(i=>(i.categories||[]).includes(k)).length;
+    const b=el('button','axis');b.type='button';b.disabled=!n;b.setAttribute('aria-pressed',String(curCat===k));
+    b.append(label(k), el('b',null,n));
+    b.onclick=()=>{ if(![...$('cat').options].some(o=>o.value===k)) $('cat').append(new Option(label(k),k));
+      $('cat').value=(curCat===k?'':k);renderAxes();renderList()};return b}));
 }
 function renderList(){
   const q=$('q').value.trim().toLowerCase(), dom=$('dom').value, cat=$('cat').value, br=$('branch').value,
@@ -579,7 +587,7 @@ function route(){
 window.addEventListener('hashchange', route);
 
 $('markAll').onclick = () => { items.forEach(i=>S.seen[i.id]=1); save(); renderAll(); toast('כל הפריטים סומנו כנקראו'); };
-['q','dom','cat','branch','stype','ver','sig','range','mark'].forEach(id=>$(id).addEventListener('input',()=>{ if(id==='dom') renderAxes(); renderList(); }));
+['q','dom','cat','branch','stype','ver','sig','range','mark'].forEach(id=>$(id).addEventListener('input',()=>{ if(id==='dom'||id==='cat') renderAxes(); renderList(); }));
 
 // ---- data ----
 function fillSelect(el,title,values){ el.replaceChildren(new Option(title,'')); [...new Set(values)].filter(Boolean).sort().forEach(v=>el.append(new Option(label(v),v))); }

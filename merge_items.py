@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Validate new_items.json and merge it into feed.json (dedupe by canonical URL).
+Each item may carry an optional "sources" list of further {name, url} links besides its main "url".
 An optional top-level "digest" (list of 3-7 Hebrew bullet strings) is stored in digests.json for the app.
 
 Usage: python3 merge_items.py /path/to/new_items.json
@@ -43,6 +44,12 @@ def problems(i):
         return "unknown category/branch"
     if not i["domains"] or not set(i["domains"]) <= DOMAINS:
         return f"domains {i['domains']} (need 1+ of {sorted(DOMAINS)})"
+    extra = i.get("sources", [])
+    if not isinstance(extra, list) or len(extra) > 10:
+        return "sources must be a list of up to 10 {name, url}"
+    for s in extra:
+        if not isinstance(s, dict) or not str(s.get("name", "")).strip() or not str(s.get("url", "")).startswith(("http://", "https://")):
+            return f"bad source entry {s!r} (need name and http(s) url)"
     return None
 
 

@@ -94,6 +94,22 @@ svg.i.sm{width:16px;height:16px}
 .axis[aria-pressed="true"] b{background:rgba(255,255,255,.22);color:inherit}
 .axis[disabled]{opacity:.45;cursor:default;box-shadow:none}
 
+/* source buttons on a card */
+.srcs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.srcs .lbl{font-size:12px;color:var(--mute);font-weight:600;align-self:center}
+.srcbtn{display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:32px;padding:4px 10px;border-radius:10px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srcbtn:hover{background:var(--accent);color:var(--accent-ink)}
+.srcbtn svg{width:13px;height:13px}
+
+/* personal preferences */
+.prefgrp{margin:12px 0 4px}
+.prefgrp h4{margin:0 0 6px;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.prefchips{display:flex;flex-wrap:wrap;gap:6px}
+.axis.sm{padding:5px 12px;font-size:13px;box-shadow:none}
+.chk{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;accent-color:var(--accent)}
+.prefnote{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mute);background:var(--accent-soft);border-radius:12px;padding:6px 12px;margin:0 0 10px}
+
 /* search + filters */
 .search{position:relative;margin-bottom:10px}
 .search svg{position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);color:var(--mute)}
@@ -267,7 +283,19 @@ details.filters summary::-webkit-details-marker{display:none}
 
   <!-- Settings -->
   <section id="v-set" data-view hidden class="set">
-    <div class="vhead"><div class="grow"><h2>הגדרות</h2><p>התקנה, התראות וגיבוי</p></div></div>
+    <div class="vhead"><div class="grow"><h2>הגדרות</h2><p>תצוגה אישית, התקנה, התראות וגיבוי</p></div></div>
+    <div class="card" id="prefsCard">
+      <h3><svg class="i"><use href="#ic-filter"/></svg>מה להציג לי ב"מה חדש"</h3>
+      <p class="muted">בחר את מה שמעניין אותך. ההעדפות נשמרות במכשיר הזה ונשארות גם אחרי סגירת האפליקציה. בקבוצה שלא סימנת בה כלום מוצג הכול. פריט מוצג אם הוא מתאים לאחת הבחירות בכל קבוצה.</p>
+      <div class="prefgrp"><h4>צירי התעצמות</h4><div class="prefchips" id="pDom"></div></div>
+      <div class="prefgrp"><h4>נושאים</h4><div class="prefchips" id="pCat"></div></div>
+      <div class="prefgrp"><h4>זרועות</h4><div class="prefchips" id="pBr"></div></div>
+      <div class="prefgrp"><h4>משמעותיות מינימלית</h4>
+        <select id="pSig" aria-label="משמעותיות מינימלית"><option value="0">הכול</option><option value="2">2 ומעלה</option><option value="3">3 ומעלה</option><option value="4">4 ומעלה</option></select></div>
+      <label class="chk"><input type="checkbox" id="pAll">להחיל את ההעדפות גם על לשונית "פריטים"</label>
+      <div class="bar"><button class="btn" id="pReset" type="button">איפוס: להציג הכול</button></div>
+      <p class="muted">ההעדפות משפיעות על מה שמוצג באפליקציה. התראות הפוש נשלחות לכל המכשירים על כל עדכון.</p>
+    </div>
     <div class="card">
       <h3><svg class="i"><use href="#ic-phone"/></svg>התקנה כאפליקציה</h3>
       <p id="installState" class="muted"></p>
@@ -325,6 +353,9 @@ const HE = {
   unverified_state_claim:'טענה ממלכתית לא מאומתת', single_source:'מקור יחיד', corroborated:'מאושר ממקור נוסף', imagery_supported:'נתמך בתצלומים',
   fa:'פרסית', en:'אנגלית', ar:'ערבית', other_lang:'אחר'
 };
+const CATS = ['missiles','drones','air_defense','naval','air_force','space','c4isr_ew','transfer_to_iran','transfer_from_iran',
+  'production_capacity','budget','exercises','sanctions_networks','other'];
+const BRANCHES = ['artesh','irgc_ground','irgc_aerospace','irgc_navy','mod_industries'];
 const label = s => HE[s] || String(s||'').replace(/_/g,' ');
 const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '#';
 const appUrl = () => location.href.split('#')[0].split('?')[0];
@@ -334,6 +365,13 @@ const KEY = 'ifb.v1';
 let S = {seen:{}, deep:{}, notes:{}, init:false};
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch(_) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(_) {} };
+
+// ---- personal preferences: what to show in "what's new" (saved per device) ----
+const prefs = () => { const p = Object.assign({dom:[], cat:[], br:[], sig:0, all:false}, S.prefs||{});
+  ['dom','cat','br'].forEach(k=>{ if(!Array.isArray(p[k])) p[k]=[]; }); return p; };
+const prefsActive = () => { const p=prefs(); return !!(p.dom.length||p.cat.length||p.br.length||p.sig>0); };
+const hits = (want, have) => !want.length || (have||[]).some(x=>want.includes(x));
+const wanted = i => { const p=prefs(); return hits(p.dom,i.domains) && hits(p.cat,i.categories) && hits(p.br,i.branches) && (i.significance||0)>=p.sig; };
 
 function hid(url){ // stable short id from the canonical url
   let u = String(url||'').trim().toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/[#?].*$/,'').replace(/\/+$/,'');
@@ -350,6 +388,22 @@ const svgi = (id, cls='i sm') => { const n='http://www.w3.org/2000/svg', s=docum
   const u=document.createElementNS(n,'use'); u.setAttribute('href','#ic-'+id); s.append(u); return s; };
 const el = (tag, cls, text) => { const e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; };
 const fmtDate = d => { if(!d) return 'תאריך לא ידוע'; const x=new Date(d+'T12:00:00'); return isNaN(x)?d:x.toLocaleDateString('he-IL',{day:'numeric',month:'short'}); };
+// all sources of an item: the main url first, then any extra "sources" [{name,url}], without duplicates
+function srcName(url){
+  try { const u=new URL(url), h=u.hostname.replace(/^www\./,'');
+    if (h==='t.me'){ const ch=u.pathname.split('/').filter(Boolean); return '@'+(ch[0]==='s'?ch[1]:ch[0]); }
+    return h; } catch(_) { return 'מקור'; }
+}
+function sourcesOf(i){
+  const out=[], seen=new Set();
+  [{url:i.url}, ...(Array.isArray(i.sources)?i.sources:[])].forEach(s=>{
+    if (!s || !/^https?:\/\//i.test(s.url||'')) return;
+    const k=s.url.trim().toLowerCase().replace(/^https?:\/\/(www\.)?/,'').replace(/\/+$/,'');
+    if (seen.has(k)) return; seen.add(k);
+    out.push({url:s.url, name:(s.name||'').trim() || srcName(s.url)});
+  });
+  return out;
+}
 function card(i, opts={}){
   const art=el('article','item'+(opts.open?' open':'')); art.id='i-'+i.id;
   art.style.setProperty('--sigc', `var(--s${Math.min(5,Math.max(1,i.significance||1))})`);
@@ -360,6 +414,13 @@ function card(i, opts={}){
   const h=el('h3'); h.dir='auto';
   const a=el('a',null,i.title||'(ללא כותרת)'); a.href=safeUrl(i.url); a.target='_blank'; a.rel='noopener noreferrer'; h.append(a);
   const meta=el('div','meta',`${i.source_name||''} · ${fmtDate(i.published_date)}`); meta.dir='auto';
+  const markSeen=()=>{ if(!S.seen[i.id]){S.seen[i.id]=1; save(); setTimeout(renderAll,300);} };
+  const list=sourcesOf(i), srcs=el('div','srcs');
+  if (list.length>1){
+    srcs.append(el('span','lbl',`${list.length} מקורות:`));
+    list.forEach(s=>{ const b=el('a','srcbtn'); b.href=safeUrl(s.url); b.target='_blank'; b.rel='noopener noreferrer';
+      b.title=s.url; b.dir='auto'; b.append(svgi('ext'), s.name); b.onclick=markSeen; srcs.append(b); });
+  }
   const sum=el('div','sum',i.summary||''); sum.dir='auto';
   sum.onclick=()=>art.classList.toggle('open');
   const why=el('div','why'); why.dir='auto'; why.append(el('b',null,'למה זה חשוב'), i.why_it_matters||'');
@@ -377,9 +438,9 @@ function card(i, opts={}){
     mk('share', 'שיתוף', false, ()=>shareItem(i)),
   );
   const src=el('a','act'); src.href=safeUrl(i.url); src.target='_blank'; src.rel='noopener noreferrer'; src.setAttribute('aria-label','למקור'); src.append(svgi('ext'));
-  src.onclick=()=>{ if(!S.seen[i.id]){S.seen[i.id]=1; save(); setTimeout(renderAll,300);} };
+  src.onclick=markSeen;
   acts.append(src);
-  art.append(badges,h,meta,sum,why,tags,acts);
+  art.append(badges,h,meta,...(list.length>1?[srcs]:[]),sum,why,tags,acts);
   if (opts.note) {
     const wrap=el('div','note');
     const ta=el('textarea'); ta.placeholder='הערה אישית להעמקה (נשמרת במכשיר)'; ta.value=S.notes[i.id]||''; ta.dir='auto';
@@ -393,7 +454,9 @@ function toggleDeep(id){ if(S.deep[id]){delete S.deep[id]; toast('הוסר מר�
 // ---- share ----
 async function shareItem(i){
   const link = appUrl()+'#i='+i.id;
-  const text = `${i.title}\n\n${(i.summary||'').split(/(?<=[.!?])\s/)[0]}\n\nמקור: ${i.url}\nלהעמקה בפיד: ${link}`;
+  const srcs = sourcesOf(i);
+  const srcText = srcs.length>1 ? 'מקורות:\n'+srcs.map(s=>`${s.name}: ${s.url}`).join('\n') : `מקור: ${i.url}`;
+  const text = `${i.title}\n\n${(i.summary||'').split(/(?<=[.!?])\s/)[0]}\n\n${srcText}\nלהעמקה בפיד: ${link}`;
   try {
     if (navigator.share) { await navigator.share({title:i.title, text, url:link}); return; }
   } catch(e){ if (e && e.name==='AbortError') return; }
@@ -423,14 +486,36 @@ function renderNew(){
       m.onclick=()=>{ ol.querySelectorAll('li[hidden]').forEach(li=>li.hidden=false); m.remove(); }; c.append(m); }
     box.append(c);
   }
-  const fresh = items.filter(isNew).sort((a,b)=>(b.significance||0)-(a.significance||0) || itemDate(b)-itemDate(a));
+  const freshAll = items.filter(isNew);
+  const fresh = freshAll.filter(wanted).sort((a,b)=>(b.significance||0)-(a.significance||0) || itemDate(b)-itemDate(a));
+  const hiddenN = freshAll.length - fresh.length;
   $('newTitle').replaceChildren('חדש מאז הביקור הקודם', ...(fresh.length?[el('span','count',fresh.length)]:[]));
-  $('markAll').hidden = !fresh.length;
+  $('markAll').hidden = !freshAll.length;
   const list=$('newList'); list.replaceChildren();
-  if (!fresh.length){ const e=document.createElement('div'); e.className='empty'; e.textContent='קראת הכול. פריטים חדשים יופיעו כאן אחרי הריצה הבאה.'; list.append(e); }
+  if (prefsActive()) list.append(prefNote(hiddenN ? `${hiddenN} פריטים חדשים אחרים הוסתרו` : ''));
+  if (!fresh.length){ const e=document.createElement('div'); e.className='empty';
+    e.textContent = hiddenN ? 'אין פריטים חדשים שמתאימים להעדפות שלך.' : 'קראת הכול. פריטים חדשים יופיעו כאן אחרי הריצה הבאה.'; list.append(e); }
   fresh.forEach(i=>list.append(card(i)));
   $('newBadge').textContent = fresh.length ? (fresh.length>99?'99+':fresh.length) : '';
 }
+function prefNote(extra){
+  const n=el('div','prefnote'); n.append(svgi('filter'), 'מוצג לפי ההעדפות שלך'+(extra?` · ${extra}`:''));
+  const b=el('button','linkbtn','שינוי'); b.type='button'; b.onclick=()=>{ history.replaceState(null,'','#set'); show('set'); }; n.append(b);
+  return n;
+}
+function renderPrefs(){
+  const p=prefs();
+  const group=(box,key,values)=>$(box).replaceChildren(...values.map(v=>{
+    const b=el('button','axis sm',label(v)); b.type='button'; b.setAttribute('aria-pressed',String(p[key].includes(v)));
+    b.onclick=()=>{ const q=prefs(); q[key]=q[key].includes(v)?q[key].filter(x=>x!==v):[...q[key],v]; S.prefs=q; save(); renderPrefs(); renderAll(); };
+    return b; }));
+  group('pDom','dom',DOMAINS); group('pCat','cat',CATS); group('pBr','br',BRANCHES);
+  $('pSig').value=String(p.sig); $('pAll').checked=!!p.all;
+}
+$('pSig').oninput=e=>{ S.prefs=Object.assign(prefs(),{sig:+e.target.value}); save(); renderAll(); };
+$('pAll').oninput=e=>{ S.prefs=Object.assign(prefs(),{all:e.target.checked}); save(); renderAll(); };
+$('pReset').onclick=()=>{ S.prefs={dom:[],cat:[],br:[],sig:0,all:false}; save(); renderPrefs(); renderAll(); toast('מוצג הכול'); };
+renderPrefs();
 function renderAxes(){
   const cur=$('dom').value;
   $('axes').replaceChildren(...DOMAINS.map(k=>{const n=items.filter(i=>(i.domains||[]).includes(k)).length;
@@ -446,10 +531,12 @@ function renderList(){
     (!q || [i.title,i.summary,i.why_it_matters,i.source_name].join(' ').toLowerCase().includes(q)) &&
     (!dom || (i.domains||[]).includes(dom)) && (!cat || (i.categories||[]).includes(cat)) && (!br || (i.branches||[]).includes(br)) &&
     (!st || i.source_type===st) && (!ve || i.verification===ve) && (i.significance||0)>=sg && itemDate(i)>=cutoff &&
-    (!mk || (mk==='unread'?isNew(i):!!S.deep[i.id])));
+    (!mk || (mk==='unread'?isNew(i):!!S.deep[i.id])) &&
+    (!prefs().all || wanted(i)));
   $('count').replaceChildren(...[[shown.length,'מוצגים'],[items.length,'סה״כ'],[items.filter(i=>i.verification==='unverified_state_claim').length,'טענות לא מאומתות']]
     .map(([v,l])=>{const s=document.createElement('span');const b=document.createElement('b');b.textContent=v;s.append(b,' '+l);return s}));
   const list=$('allList'); list.replaceChildren();
+  if (prefs().all && prefsActive()) list.append(prefNote(''));
   if(!shown.length){const e=document.createElement('div');e.className='empty';e.textContent=items.length?'אין פריטים שמתאימים לסינון.':'עדיין אין פריטים.';list.append(e)}
   shown.forEach(i=>list.append(card(i)));
 }
@@ -567,13 +654,13 @@ $('theme').oninput = e => { applyTheme(e.target.value); try{localStorage.setItem
 
 // ---- marks backup ----
 $('exportMarks').onclick = async () => {
-  const data = JSON.stringify({deep:S.deep, notes:S.notes, seen:S.seen});
+  const data = JSON.stringify({deep:S.deep, notes:S.notes, seen:S.seen, prefs:prefs()});
   try { await navigator.clipboard.writeText(data); toast('הגיבוי הועתק'); } catch(_) { $('marksBox').hidden=false; $('marksBox').value=data; }
 };
 $('importMarks').onclick = () => {
   const box=$('marksBox');
   if (box.hidden || !box.value.trim()) { box.hidden=false; box.value=''; box.focus(); return; }
-  try { const d=JSON.parse(box.value); ['deep','notes','seen'].forEach(k=>Object.assign(S[k], d[k]||{})); save(); renderAll(); box.hidden=true; toast('הסימונים שוחזרו'); }
+  try { const d=JSON.parse(box.value); ['deep','notes','seen'].forEach(k=>Object.assign(S[k], d[k]||{})); if(d.prefs) S.prefs=d.prefs; save(); renderPrefs(); renderAll(); box.hidden=true; toast('הסימונים שוחזרו'); }
   catch(_) { toast('הגיבוי לא תקין'); }
 };
 

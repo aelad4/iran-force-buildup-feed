@@ -51,7 +51,29 @@
    "significance": 4,
    "verification": "corroborated",
    "found_at": "2026-12-03",
-   "added_at": "2026-12-03T04:22:27+00:00"
+   "added_at": "2026-12-03T04:22:27+00:00",
+   "sources": [
+    {
+     "name": "ClashReport (WSJ)",
+     "url": "https://t.me/ClashReport/108342"
+    },
+    {
+     "name": "Iran International (FAZ)",
+     "url": "https://t.me/IranintlTV/369711"
+    },
+    {
+     "name": "Iran International (WSJ)",
+     "url": "https://t.me/IranintlTV/369764"
+    },
+    {
+     "name": "ClashReport (רוביו)",
+     "url": "https://t.me/ClashReport/108396"
+    },
+    {
+     "name": "OSINTdefender",
+     "url": "https://t.me/OSINTdefender/20887"
+    }
+   ]
   },
   {
    "title": "ניו יורק טיימס: כטב\"ם איראני השמיד ב-21 בנובמבר מכ\"ם של סוללת פטריוט בבחריין; איראן פגעה בנובמבר בלפחות 15 ספינות מסחריות, וארה\"ב איבדה 69 כטב\"מים מתחילת המלחמה",
@@ -78,7 +100,21 @@
    "significance": 3,
    "verification": "corroborated",
    "found_at": "2026-12-03",
-   "added_at": "2026-12-03T04:22:27+00:00"
+   "added_at": "2026-12-03T04:22:27+00:00",
+   "sources": [
+    {
+     "name": "ClashReport (פטריוט)",
+     "url": "https://t.me/ClashReport/108499"
+    },
+    {
+     "name": "ClashReport (כטב\"מים)",
+     "url": "https://t.me/ClashReport/108500"
+    },
+    {
+     "name": "jangaavaran1390 (NYT)",
+     "url": "https://t.me/jangaavaran1390/146645"
+    }
+   ]
   },
   {
    "title": "דיווחים על תקיפה אמריקאית במשגר טילי שיוט נגד ספינות של צי המשמרות בסיריכ, ועל הפעלת הגנה אווירית ועשן בג'אסכ (2 בדצמבר)",
@@ -104,7 +140,21 @@
    "significance": 2,
    "verification": "single_source",
    "found_at": "2026-12-03",
-   "added_at": "2026-12-03T04:22:27+00:00"
+   "added_at": "2026-12-03T04:22:27+00:00",
+   "sources": [
+    {
+     "name": "jangaavaran1390",
+     "url": "https://t.me/jangaavaran1390/146601"
+    },
+    {
+     "name": "Sepah News (ג'אסכ)",
+     "url": "https://t.me/sepah/80768"
+    },
+    {
+     "name": "Iranian_Militarism (ג'אסכ)",
+     "url": "https://t.me/Iranian_Militarism/98561"
+    }
+   ]
   },
   {
    "title": "סיכום הורמוז 1–2.12: חילות הים של המשמרות ושל הארטש טוענים לארבע מכליות שעלו על מוקשים; UKMTO מאשר פגיעת קליע במכלית LNG; דובר המשמרות: הספינות \"נפגעות בסוף מהקליעים שלנו\"",
@@ -131,7 +181,29 @@
    "significance": 2,
    "verification": "unverified_state_claim",
    "found_at": "2026-12-03",
-   "added_at": "2026-12-03T04:22:27+00:00"
+   "added_at": "2026-12-03T04:22:27+00:00",
+   "sources": [
+    {
+     "name": "Defa Press (צי הארטש)",
+     "url": "https://t.me/defapress_ir/73880"
+    },
+    {
+     "name": "Defa Press (UKMTO)",
+     "url": "https://t.me/defapress_ir/73894"
+    },
+    {
+     "name": "Middle East Spectator",
+     "url": "https://t.me/Middle_East_Spectator/38380"
+    },
+    {
+     "name": "Iran International (Tara Gas)",
+     "url": "https://t.me/IranintlTV/369652"
+    },
+    {
+     "name": "Press TV (מוחבי)",
+     "url": "https://t.me/presstv/217164"
+    }
+   ]
   },
   {
    "title": "ההגנה האווירית של הארטש מציגה לראשונה שברים של כלי טיס אמריקאיים שהופלו, כולל MQ-9; הרמטכ\"ל עבדאללהי מאיים להשמיד את מסופי הנפט באזור, ומפקד ההגנה האווירית אלהאמי: הכוחות פרוסים בהורמוז",
@@ -158,7 +230,29 @@
    "significance": 2,
    "verification": "unverified_state_claim",
    "found_at": "2026-12-03",
-   "added_at": "2026-12-03T04:22:27+00:00"
+   "added_at": "2026-12-03T04:22:27+00:00",
+   "sources": [
+    {
+     "name": "Defa Press (עבדאללהי)",
+     "url": "https://t.me/defapress_ir/73882"
+    },
+    {
+     "name": "Mehr (MQ-9)",
+     "url": "https://t.me/mehrnews/437262"
+    },
+    {
+     "name": "Nour News (אלהאמי)",
+     "url": "https://t.me/Nournews_ir/418288"
+    },
+    {
+     "name": "Vahid Online (אלהאמי)",
+     "url": "https://t.me/VahidOOnLine/273402"
+    },
+    {
+     "name": "Defa Press (איראני)",
+     "url": "https://t.me/defapress_ir/73901"
+    }
+   ]
   },
   {
    "title": "סגן מפקד כוחות היבשה של הארטש רזאיי: \"תיבות קרב\" לשיפוץ ולבניית ציוד חדש; חטיבות התקפה בתגובה מהירה וחטיבות שריון בכוננות",

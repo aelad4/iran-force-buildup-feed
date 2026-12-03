@@ -1,0 +1,55 @@
+name: Auto-merge feed update
+
+# The daily cloud run pushes its feed update to a claude/* branch. This workflow
+# fast-forwards main to that branch, but only when the change touches nothing
+# except the feed data files. Any other change is left for a human to review.
+
+on:
+  push:
+    branches: ["claude/**"]
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: auto-merge-feed
+  cancel-in-progress: false
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check and fast-forward main
+        id: ff
+        run: |
+          set -euo pipefail
+          git fetch origin main
+          if [ "$(git rev-parse origin/main)" = "$(git rev-parse HEAD)" ]; then
+            echo "main already at this commit"; echo "merged=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if ! git merge-base --is-ancestor origin/main HEAD; then
+            echo "::error::Branch is not a fast-forward of main; merge it by hand."; exit 1
+          fi
+          changed=$(git diff --name-only origin/main HEAD)
+          echo "Changed files:"; echo "$changed"
+          bad=$(echo "$changed" | grep -vxE 'feed\.json|digests\.json|SOURCES\.md' || true)
+          if [ -n "$bad" ]; then
+            echo "::error::Files outside the feed data changed; not auto-merging:"; echo "$bad"; exit 1
+          fi
+          python3 -c "import json; json.load(open('feed.json')); json.load(open('digests.json'))"
+          git push origin HEAD:main
+          echo "merged=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN do not trigger other workflows, so start
+      # the push-notification workflow explicitly.
+      - name: Trigger notifications
+        if: steps.ff.outputs.merged == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run notify.yml --ref main --repo "${{ github.repository }}"

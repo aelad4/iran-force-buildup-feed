@@ -86,6 +86,8 @@ svg.i.sm{width:16px;height:16px}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:700}
 
 /* chips / axes */
+.chiphd{font-size:12.5px;font-weight:700;color:var(--mute);margin:2px 2px 6px}
+.tag.trk{color:var(--alert);background:var(--alert-soft);font-weight:600}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -16px;padding-inline:16px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .axis{flex:none;display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;cursor:pointer;font-weight:500;font-size:14px;box-shadow:var(--shadow);white-space:nowrap}
@@ -236,8 +238,11 @@ details.filters summary::-webkit-details-marker{display:none}
 
   <!-- All items -->
   <section id="v-all" data-view hidden>
-    <div class="vhead"><div class="grow"><h2>כל הפריטים</h2><p>לפי צירי התעצמות, חיפוש וסינון</p></div></div>
+    <div class="vhead"><div class="grow"><h2>כל הפריטים</h2><p>לפי צירי התעצמות, פעילות והצהרות, חיפוש וסינון</p></div></div>
+    <div class="chiphd">צירי התעצמות</div>
     <div class="chips" id="axes" role="group" aria-label="צירי התעצמות"></div>
+    <div class="chiphd">פעילות והצהרות</div>
+    <div class="chips" id="tracks" role="group" aria-label="פעילות מבצעית והצהרות"></div>
     <div class="search"><svg class="i"><use href="#ic-search"/></svg><input id="q" type="search" placeholder="חיפוש בכותרת, בתקציר, במקור…" aria-label="חיפוש"></div>
     <details class="filters"><summary><svg class="i sm"><use href="#ic-filter"/></svg>סינון מתקדם</summary>
       <div class="fgrid">
@@ -288,6 +293,7 @@ details.filters summary::-webkit-details-marker{display:none}
       <h3><svg class="i"><use href="#ic-filter"/></svg>מה להציג לי ב"מה חדש"</h3>
       <p class="muted">בחר את מה שמעניין אותך. ההעדפות נשמרות במכשיר הזה ונשארות גם אחרי סגירת האפליקציה. בקבוצה שלא סימנת בה כלום מוצג הכול. פריט מוצג אם הוא מתאים לאחת הבחירות בכל קבוצה.</p>
       <div class="prefgrp"><h4>צירי התעצמות</h4><div class="prefchips" id="pDom"></div></div>
+      <div class="prefgrp"><h4>פעילות מבצעית והצהרות</h4><div class="prefchips" id="pTrk"></div></div>
       <div class="prefgrp"><h4>נושאים</h4><div class="prefchips" id="pCat"></div></div>
       <div class="prefgrp"><h4>זרועות</h4><div class="prefchips" id="pBr"></div></div>
       <div class="prefgrp"><h4>משמעותיות מינימלית</h4>
@@ -340,7 +346,10 @@ details.filters summary::-webkit-details-marker{display:none}
 <script>
 const VAPID_PUBLIC_KEY = 'BLc2K01WJDQmjZQLU_hLfytCcWmphspJV6sAV7JojTbKclOY6T8ywAFTtNn463MQhpb2kABlYQ3WBR6Qe6F47gg';
 const $ = id => document.getElementById(id);
-const DOMAINS = ['personnel','training','weapons','operations','infrastructure','organization','statements'];
+// force-buildup axes, and the two separate tracks (use of force; statements by officials) shown apart from them
+const AXES = ['personnel','training','weapons','infrastructure','organization'];
+const TRACKS = ['operations','statements'];
+const DOMAINS = [...AXES, ...TRACKS];
 const HE = {
   personnel:'כוח אדם', training:'אימונים והכשרות', weapons:'אמל״ח ואמצעים', operations:'הפעלת כוח ופעילות מבצעית', infrastructure:'תשתיות', organization:'מבנה וארגון', statements:'נאומים והצהרות',
   missiles:'טילים', drones:'כטב״מים ומל״טים', air_defense:'הגנה אווירית', naval:'ים', air_force:'חיל האוויר', space:'חלל',
@@ -425,7 +434,7 @@ function card(i, opts={}){
   sum.onclick=()=>art.classList.toggle('open');
   const why=el('div','why'); why.dir='auto'; why.append(el('b',null,'למה זה חשוב'), i.why_it_matters||'');
   const tags=el('div','tags');
-  (i.domains||[]).forEach(t=>tags.append(el('span','tag dom',label(t))));
+  (i.domains||[]).forEach(t=>tags.append(el('span', TRACKS.includes(t)?'tag trk':'tag dom', label(t))));
   [...(i.categories||[]),...(i.branches||[]).filter(b=>b!=='unspecified')].forEach(t=>tags.append(el('span','tag',label(t))));
   const acts=el('div','acts');
   const mk=(icon,txt,pressed,fn,cls='act')=>{const x=el('button',cls);x.type='button';x.append(svgi(icon),txt);x.setAttribute('aria-pressed',String(!!pressed));x.onclick=fn;return x};
@@ -509,7 +518,7 @@ function renderPrefs(){
     const b=el('button','axis sm',label(v)); b.type='button'; b.setAttribute('aria-pressed',String(p[key].includes(v)));
     b.onclick=()=>{ const q=prefs(); q[key]=q[key].includes(v)?q[key].filter(x=>x!==v):[...q[key],v]; S.prefs=q; save(); renderPrefs(); renderAll(); };
     return b; }));
-  group('pDom','dom',DOMAINS); group('pCat','cat',CATS); group('pBr','br',BRANCHES);
+  group('pDom','dom',AXES); group('pTrk','dom',TRACKS); group('pCat','cat',CATS); group('pBr','br',BRANCHES);
   $('pSig').value=String(p.sig); $('pAll').checked=!!p.all;
 }
 $('pSig').oninput=e=>{ S.prefs=Object.assign(prefs(),{sig:+e.target.value}); save(); renderAll(); };
@@ -518,10 +527,11 @@ $('pReset').onclick=()=>{ S.prefs={dom:[],cat:[],br:[],sig:0,all:false}; save();
 renderPrefs();
 function renderAxes(){
   const cur=$('dom').value;
-  $('axes').replaceChildren(...DOMAINS.map(k=>{const n=items.filter(i=>(i.domains||[]).includes(k)).length;
+  const chips=keys=>keys.map(k=>{const n=items.filter(i=>(i.domains||[]).includes(k)).length;
     const b=el('button','axis');b.type='button';b.disabled=!n;b.setAttribute('aria-pressed',String(cur===k));
     b.append(label(k), el('b',null,n));
-    b.onclick=()=>{$('dom').value=(cur===k?'':k);renderAxes();renderList()};return b}));
+    b.onclick=()=>{$('dom').value=(cur===k?'':k);renderAxes();renderList()};return b});
+  $('axes').replaceChildren(...chips(AXES)); $('tracks').replaceChildren(...chips(TRACKS));
 }
 function renderList(){
   const q=$('q').value.trim().toLowerCase(), dom=$('dom').value, cat=$('cat').value, br=$('branch').value,
@@ -585,7 +595,8 @@ async function load(){
       items.forEach(i=>{ if((i.found_at||'')<latest) S.seen[i.id]=1; }); S.init=true; save();
     }
     $('updated').textContent = f.updated_at ? 'פיד OSINT יומי · עודכן ' + new Date(f.updated_at).toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'}) : '';
-    $('dom').replaceChildren(new Option('כל צירי ההתעצמות',''), ...DOMAINS.map(k=>new Option(label(k),k)));
+    const og=(t,keys)=>{const g=document.createElement('optgroup'); g.label=t; g.append(...keys.map(k=>new Option(label(k),k))); return g;};
+    $('dom').replaceChildren(new Option('כל הצירים, הפעילות וההצהרות',''), og('צירי התעצמות',AXES), og('פעילות והצהרות',TRACKS));
     fillSelect($('cat'),'כל הקטגוריות',items.flatMap(i=>i.categories||[]));
     fillSelect($('branch'),'כל הזרועות',items.flatMap(i=>i.branches||[]));
     fillSelect($('stype'),'כל סוגי המקורות',items.map(i=>i.source_type));

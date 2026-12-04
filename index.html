@@ -422,7 +422,7 @@ function card(i, opts={}){
   if (isNew(i)) badges.append(el('span','pill new','חדש'));
   const sig=el('span','pill'); sig.append(el('span','dot'), `משמעותיות ${i.significance||'?'}`); badges.append(sig);
   badges.append(el('span','pill v-'+i.verification, label(i.verification)));
-  const h=el('h3'); h.dir='auto';
+  const h=el('h3'); h.dir='rtl';
   const a=el('a',null,i.title||'(ללא כותרת)'); a.href=safeUrl(i.url); a.target='_blank'; a.rel='noopener noreferrer'; h.append(a);
   const meta=el('div','meta',`${i.source_name||''} · ${fmtDate(i.published_date)}`); meta.dir='auto';
   const markSeen=()=>{ if(!S.seen[i.id]){S.seen[i.id]=1; save(); setTimeout(renderAll,300);} };
@@ -432,9 +432,9 @@ function card(i, opts={}){
     list.forEach(s=>{ const b=el('a','srcbtn'); b.href=safeUrl(s.url); b.target='_blank'; b.rel='noopener noreferrer';
       b.title=s.url; b.dir='auto'; b.append(svgi('ext'), s.name); b.onclick=markSeen; srcs.append(b); });
   }
-  const sum=el('div','sum',i.summary||''); sum.dir='auto';
+  const sum=el('div','sum',i.summary||''); sum.dir='rtl';
   sum.onclick=()=>art.classList.toggle('open');
-  const why=el('div','why'); why.dir='auto'; why.append(el('b',null,'למה זה חשוב'), i.why_it_matters||'');
+  const why=el('div','why'); why.dir='rtl'; why.append(el('b',null,'למה זה חשוב'), i.why_it_matters||'');
   const tags=el('div','tags');
   (i.domains||[]).forEach(t=>tags.append(el('span', TRACKS.includes(t)?'tag trk':'tag dom', label(t))));
   [...(i.categories||[]),...(i.branches||[]).filter(b=>b!=='unspecified')].forEach(t=>tags.append(el('span','tag',label(t))));
@@ -489,7 +489,7 @@ function renderNew(){
     const c=el('section','hero'); c.setAttribute('aria-label','עיקרי הדברים');
     const hd=el('div','hd'); hd.append(svgi('new','i'), el('h3',null,'עיקרי הדברים'), el('span','chip-glass',`${fmtDate(d.date)}${d.added!=null?` · ${d.added} פריטים`:''}`));
     const ol=el('ol'); const LIMIT=4;
-    d.bullets.forEach((t,n)=>{ const li=el('li'); li.dir='auto'; const k=t.indexOf(':');
+    d.bullets.forEach((t,n)=>{ const li=el('li'); li.dir='rtl'; const k=t.indexOf(':');
       const body=el('div'); if(k>0 && k<40){ body.append(el('b',null,t.slice(0,k+1)), t.slice(k+1)); } else body.textContent=t;
       li.append(body); if(n>=LIMIT) li.hidden=true; ol.append(li); });
     c.append(hd,ol);

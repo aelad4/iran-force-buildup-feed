@@ -356,8 +356,8 @@ const HE = {
   personnel:'כוח אדם', training:'אימונים והכשרות', weapons:'אמל״ח ואמצעים', operations:'הפעלת כוח ופעילות מבצעית', infrastructure:'תשתיות', organization:'מבנה וארגון', statements:'נאומים והצהרות',
   missiles:'טילים', drones:'כטב״מים ומל״טים', air_defense:'הגנה אווירית', naval:'ים', air_force:'חיל האוויר', space:'חלל',
   c4isr_ew:'פיקוד, בקרה ולוחמה אלקטרונית', transfer_to_iran:'העברות לאיראן', transfer_from_iran:'העברות מאיראן', procurement_transfer:'רכש והעברת טכנולוגיה',
-  production_capacity:'יכולת ייצור', budget:'תקציב', exercises:'תרגילים', sanctions_networks:'סנקציות ורשתות רכש', other:'אחר',
-  artesh:'צבא (ארטש)', irgc_ground:'כוחות היבשה של המשמרות', irgc_aerospace:'חיל החלל של המשמרות', irgc_navy:'חיל הים של המשמרות',
+  production_capacity:'יכולת ייצור', budget:'תקציב', exercises:'תרגילים', sanctions_networks:'סנקציות ורשתות רכש', axis_resistance:'ציר ההתנגדות', other:'אחר',
+  artesh:'צבא (ארטש)', irgc_ground:'כוחות היבשה של המשמרות', irgc_aerospace:'חיל החלל של המשמרות', irgc_navy:'חיל הים של המשמרות', irgc_quds:'כוח קודס',
   mod_industries:'משרד ההגנה ותעשיותיו', unspecified:'לא מוגדר',
   state_media:'תקשורת ממלכתית', irgc_media:'תקשורת המשמרות', telegram:'טלגרם', independent_analyst:'אנליסט עצמאי',
   think_tank:'מכון מחקר', government:'גוף ממשלתי', news_outlet:'כלי חדשות', database:'מאגר נתונים',
@@ -365,8 +365,8 @@ const HE = {
   fa:'פרסית', en:'אנגלית', ar:'ערבית', other_lang:'אחר'
 };
 const CATS = ['missiles','drones','air_defense','naval','air_force','space','c4isr_ew','transfer_to_iran','transfer_from_iran',
-  'production_capacity','budget','exercises','sanctions_networks','other'];
-const BRANCHES = ['artesh','irgc_ground','irgc_aerospace','irgc_navy','mod_industries'];
+  'production_capacity','budget','exercises','sanctions_networks','axis_resistance','other'];
+const BRANCHES = ['artesh','irgc_ground','irgc_aerospace','irgc_navy','irgc_quds','mod_industries'];
 const label = s => HE[s] || String(s||'').replace(/_/g,' ');
 const safeUrl = u => /^https?:\/\//i.test(u||'') ? u : '#';
 const appUrl = () => location.href.split('#')[0].split('?')[0];

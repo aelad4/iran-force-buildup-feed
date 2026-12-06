@@ -14,8 +14,9 @@ Fetch Telegram with `python3 tg_fetch.py [--days N] HANDLE ...`.
 | Iranian_Militarism | Iranian military-enthusiast channel (mostly foreign militaries; Iran items useful) | active |
 | jangaavaran1390 | Iranian military-enthusiast channel (mostly foreign militaries) | active |
 | BisimchiMedia | Pro-regime military/IRGC-aligned channel | active |
-| aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | stale: last post 2026-11-12 (checked 2026-12-05); keep checking |
+| aja_media | Artesh media (official Artesh videos and statements; overlaps seghal_aja) | stale: last post 2026-11-12 (checked 2026-12-06); keep checking |
 | IRANDEZH_ONLINE | Iranian defence-analysis channel (daily explainers on IRGC missiles, cruise missiles, exports, Mi-28 munitions); cited by jangaavaran1390 | active, added 2026-12-02 |
+| defence_news | Iranian military-news channel (Hormuz strike imagery, foreign-military explainers); cited by jangaavaran1390 | active, added 2026-12-06 |
 
 ## Telegram: Iranian state and semi-official media (keyword filter; Persian)
 | Handle | What it is | Status |
